@@ -2,6 +2,7 @@ baseURL = 'https://yunusbulutt.github.io/'
 locale = 'en-us'
 title = 'Yunus Bulut'
 disableKinds = ['taxonomy', 'term', 'rss']
+enableRobotsTXT = true
 
 [params]
   description = 'Software engineer at Simpra who enjoys building clean, reliable backend systems.'
