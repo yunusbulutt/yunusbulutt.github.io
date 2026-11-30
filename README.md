@@ -25,3 +25,20 @@ Articles live on Medium and are listed from `data/writing.yaml`. Put the cover i
 ```
 
 Cards are sorted by date, newest first.
+
+## Add a project
+
+Each project is a folder under `content/` with an `_index.md`. Any section with a `project` block in its front matter shows up as a card on the home page:
+
+```yaml
+---
+title: Project name
+description: One sentence shown under the title on the project page.
+project:
+  summary: Short line shown on the card.
+  color: '#2b3f9e'
+  appStore: https://apps.apple.com/...
+---
+```
+
+Put the app icon next to it as `icon.png` and screenshots in a `screens/` folder. The first two screenshots appear on the card, all of them in the gallery on the project page. See `content/kuponda/` for a full example.
