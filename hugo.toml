@@ -34,3 +34,6 @@ enableRobotsTXT = true
   name = 'Instagram'
   url = 'https://www.instagram.com/yunus.bulutt/'
   color = '#c13584'
+
+[module.hugoVersion]
+  min = '0.171.0'
