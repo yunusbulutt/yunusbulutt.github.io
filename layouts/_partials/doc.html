@@ -9,7 +9,7 @@
 {{ with .Resources.Match "screens/*" }}
 <div class="gallery">
   {{ range . }}
-  {{ $alt := .Title }}{{ with .Process "webp" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy">{{ end }}
+  {{ $alt := .Title }}{{ with .Process "webp" }}<a href="{{ .RelPermalink }}"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy"></a>{{ end }}
   {{ end }}
 </div>
 {{ end }}

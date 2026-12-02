@@ -420,13 +420,18 @@ p {
   display: none;
 }
 
-.gallery img {
+.gallery a {
   flex: 0 0 min(42vw, 10.5rem);
-  width: min(42vw, 10.5rem);
+  border-radius: 1rem;
+  scroll-snap-align: start;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
   height: auto;
   border: 1px solid var(--color-border);
   border-radius: 1rem;
-  scroll-snap-align: start;
 }
 
 @media (min-width: 48rem) {
@@ -435,9 +440,9 @@ p {
     padding: 0;
   }
 
-  .gallery img {
+  .gallery a {
     flex: 1 1 0;
-    width: 0;
+    min-width: 0;
   }
 }
 
