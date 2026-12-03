@@ -12,6 +12,24 @@
     "sameAs" $sameAs
   ) }}
   {{ with resources.Get "images/avatar.jpg" }}{{ with .Fill "600x600 jpg q90" }}{{ $data = merge $data (dict "image" .Permalink) }}{{ end }}{{ end }}
+{{ else if .Params.project }}
+  {{ $data = dict
+    "@context" "https://schema.org"
+    "@type" "MobileApplication"
+    "name" .Title
+    "description" .Description
+    "url" .Permalink
+    "inLanguage" (.Params.htmlLang | default .Language.Locale)
+    "author" $author
+  }}
+  {{ with .Params.project.platforms }}{{ $data = merge $data (dict "operatingSystem" .) }}{{ end }}
+  {{ with .Params.project.category }}{{ $data = merge $data (dict "applicationCategory" .) }}{{ end }}
+  {{ with .Params.project.price }}{{ $data = merge $data (dict "offers" (dict "@type" "Offer" "price" .amount "priceCurrency" .currency)) }}{{ end }}
+  {{ with .Params.project.appStore }}{{ $data = merge $data (dict "installUrl" .) }}{{ end }}
+  {{ with .Resources.Get "icon.png" }}{{ $data = merge $data (dict "image" .Permalink) }}{{ end }}
+  {{ $screenshots := slice }}
+  {{ range .Resources.Match "screens/*" }}{{ with .Process "webp" }}{{ $screenshots = $screenshots | append .Permalink }}{{ end }}{{ end }}
+  {{ with $screenshots }}{{ $data = merge $data (dict "screenshot" .) }}{{ end }}
 {{ end }}
 {{ with $data }}
 <script type="application/ld+json">{{ . | jsonify | safeJS }}</script>

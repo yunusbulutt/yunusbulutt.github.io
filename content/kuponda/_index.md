@@ -8,6 +8,11 @@ project:
   summary: Track what's left on your gift coupons, all on your phone.
   color: '#2b3f9e'
   appStore: https://apps.apple.com/tr/app/kuponda/id6831260701
+  platforms: iOS, Android
+  category: FinanceApplication
+  price:
+    amount: 0
+    currency: TRY
 resources:
   - src: screens/1-list.png
     title: Ana ekran
