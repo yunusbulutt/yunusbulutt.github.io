@@ -1,0 +1,18 @@
+{{ $author := dict "@type" "Person" "name" site.Title "url" site.Home.Permalink }}
+{{ $data := dict }}
+{{ if .IsHome }}
+  {{ $sameAs := slice }}
+  {{ range site.Params.links }}{{ if not (hasPrefix .url "mailto:") }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
+  {{ $sameAs = $sameAs | append site.Params.medium }}
+  {{ $data = merge $author (dict
+    "@context" "https://schema.org"
+    "jobTitle" site.Params.role
+    "description" site.Params.description
+    "worksFor" (dict "@type" "Organization" "name" site.Params.company "url" site.Params.companyUrl)
+    "sameAs" $sameAs
+  ) }}
+  {{ with resources.Get "images/avatar.jpg" }}{{ with .Fill "600x600 jpg q90" }}{{ $data = merge $data (dict "image" .Permalink) }}{{ end }}{{ end }}
+{{ end }}
+{{ with $data }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{ end }}

@@ -9,6 +9,7 @@ enableRobotsTXT = true
   role = 'Software Engineer'
   company = 'Simpra'
   companyUrl = 'https://simprasuite.com.tr/'
+  medium = 'https://medium.com/@yunusbulutt'
 
 [[params.links]]
   name = 'Mail'
