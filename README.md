@@ -38,7 +38,14 @@ project:
   summary: Short line shown on the card.
   color: '#2b3f9e'
   appStore: https://apps.apple.com/...
+  platforms: iOS, Android
+  category: FinanceApplication
+  price:
+    amount: 0
+    currency: TRY
 ---
 ```
+
+`platforms`, `category` and `price` only feed the structured data search engines read; they are not shown on the page.
 
 Put the app icon next to it as `icon.png` and screenshots in a `screens/` folder. The first two screenshots appear on the card, all of them in the gallery on the project page. See `content/kuponda/` for a full example.
