@@ -2,13 +2,13 @@
 title: Kuponda
 params:
   htmlLang: tr
-eyebrow: iOS ve Android
-description: Setcard Flexlife kuponlarında ne kadar bakiye kaldığını takip etmeni sağlayan sade bir iPhone ve Android uygulaması.
+eyebrow: iOS · Android yakında
+description: Setcard Flexlife kuponlarında ne kadar bakiye kaldığını takip etmeni sağlayan sade bir iPhone uygulaması. Android sürümü yakında.
 project:
   summary: Track what's left on your gift coupons, all on your phone.
   color: '#2b3f9e'
   appStore: https://apps.apple.com/tr/app/kuponda/id6831260701
-  platforms: iOS, Android
+  platforms: iOS
   category: FinanceApplication
   price:
     amount: 0

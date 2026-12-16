@@ -18,6 +18,9 @@
 <meta property="og:image:height" content="{{ .Height }}">
 {{ end }}{{ end }}
 <meta name="twitter:card" content="summary">
+{{ with .Params.project.appStore }}{{ with findRESubmatch `/id(\d+)` . 1 }}
+<meta name="apple-itunes-app" content="app-id={{ index (index . 0) 1 }}">
+{{ end }}{{ end }}
 {{ partial "structured-data.html" . }}
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
