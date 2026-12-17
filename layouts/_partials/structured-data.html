@@ -11,7 +11,6 @@
     "worksFor" (dict "@type" "Organization" "name" site.Params.company "url" site.Params.companyUrl)
     "sameAs" $sameAs
   ) }}
-  {{ with resources.Get "images/avatar.jpg" }}{{ with .Fill "600x600 jpg q90" }}{{ $data = merge $data (dict "image" .Permalink) }}{{ end }}{{ end }}
 {{ else if .Params.project }}
   {{ $data = dict
     "@context" "https://schema.org"
